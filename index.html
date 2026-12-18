@@ -1,0 +1,273 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="theme-color" content="#fff1f5">
+
+<title>Girly Daily Planner 🎀</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#fff8fa;color:#604653;font-family:Arial,sans-serif}
+
+button,input,textarea{font:inherit}
+
+header{padding:22px 18px;background:#ffe8ef;text-align:center}
+
+header h1{margin:0;color:#b76e88;font-size:24px}
+
+header p{margin:8px 0 0;font-size:13px}
+
+main{max-width:760px;margin:auto;padding:22px 16px}
+
+.welcome{text-align:center;padding:65px 18px 35px}
+
+.bow{font-size:55px}
+
+h2{color:#b76e88}
+
+input,textarea{width:100%;padding:14px;border:1px solid #f0cbd8;border-radius:13px;background:white;color:#604653;margin:10px 0}
+
+button{border:0;border-radius:13px;padding:13px 20px;background:#d98eaa;color:white;cursor:pointer}
+
+button:active{opacity:.8}
+
+.hidden{display:none!important}
+
+.greeting{text-align:center;background:#fff0f5;padding:24px;border-radius:20px;margin-bottom:20px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+.card{background:white;border:1px solid #f4dce5;border-radius:17px;padding:18px;text-align:center;cursor:pointer;min-height:105px}
+
+.card span{display:block;font-size:27px;margin-bottom:9px}
+
+.card strong{font-size:14px}
+
+.section{background:white;border-radius:18px;padding:20px;margin-top:16px}
+
+.section h3{color:#b76e88;margin-top:0}
+
+.back{background:#f6e2ea;color:#9d6179;margin-bottom:15px}
+
+.task{padding:12px;border-bottom:1px solid #f5e5eb;display:flex;gap:10px;align-items:center}
+
+.task input{width:auto;margin:0}
+
+footer{text-align:center;padding:25px;color:#bd8b9e;font-size:12px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>🎀 Girly Daily Planner</h1>
+
+<p>Dream it. Plan it. Become her.</p>
+
+</header>
+
+<main>
+
+<div id="welcome" class="welcome">
+
+<div class="bow">🎀</div>
+
+<h2>أهلاً بكِ!</h2>
+
+<p>مساحتكِ الصغيرة لأحلامكِ وأهدافكِ وكل الأشياء الجميلة.</p>
+
+<p>ما اسمكِ؟ 💗</p>
+
+<input id="nameInput" placeholder="اكتبي اسمك هنا">
+
+<button onclick="start()">يلا نبدأ ♡</button>
+
+</div>
+
+<div id="home" class="hidden">
+
+<div class="greeting">
+
+<h2 id="hello">مرحباً بكِ 💗</h2>
+
+<p>يوم جديد، فرصة جديدة لتصبحي النسخة التي تحلمين بها.</p>
+
+<p id="quote">Dream big, work hard ✨</p>
+
+</div>
+
+<div class="grid" id="menu">
+
+<div class="card" onclick="openSection('vision')"><span>🌷</span><strong>Vision Board</strong></div>
+
+<div class="card" onclick="openSection('todo')"><span>📝</span><strong>To-do List</strong></div>
+
+<div class="card" onclick="openSection('routine')"><span>☁️</span><strong>Daily Routine</strong></div>
+
+<div class="card" onclick="openSection('study')"><span>📚</span><strong>Study</strong></div>
+
+<div class="card" onclick="openSection('cooking')"><span>🍓</span><strong>Cooking</strong></div>
+
+<div class="card" onclick="openSection('spiritual')"><span>🤍</span><strong>Spiritual Corner</strong></div>
+
+<div class="card" onclick="openSection('affirmations')"><span>🦢</span><strong>Affirmations</strong></div>
+
+<div class="card" onclick="openSection('hobbies')"><span>🧶</span><strong>Hobbies</strong></div>
+
+<div class="card" onclick="openSection('stickers')"><span>🎀</span><strong>Stickers & Icons</strong></div>
+
+</div>
+
+</div>
+
+<div id="detail" class="hidden section">
+
+<button class="back" onclick="goHome()">← الرئيسية</button>
+
+<div id="detailContent"></div>
+
+</div>
+
+</main>
+
+<footer>Made with love ♡ Girly Daily Planner</footer>
+
+<script>
+
+let userName=localStorage.getItem('girlyName')||'';
+
+const sections={
+
+vision:['🌷 Vision Board','اكتبي رؤيتكِ وأهدافكِ للسنة.','ما الذي أريد تحقيقه هذا العام؟'],
+
+todo:['📝 To-do List','رتبي مهامكِ وأنجزيها واحدة تلو الأخرى.','أضيفي مهمة جديدة...'],
+
+routine:['☁️ Daily Routine','ابني روتيناً لطيفاً يناسب يومكِ.','ما العادة التي تريدين الالتزام بها؟'],
+
+study:['📚 Study','خططي لجلسات المذاكرة واحتفلي بتقدمكِ.','ما الذي ستذاكرينه اليوم؟'],
+
+cooking:['🍓 Cooking','سجلي وصفاتكِ وتجاربكِ في المطبخ.','ما الوصفة التي تريدين تجربتها؟'],
+
+spiritual:['🤍 Spiritual Corner','مساحة لأهدافكِ وتذكيراتكِ الروحية.','هدفي الروحي اليوم...'],
+
+affirmations:['🦢 Affirmations','كلمات لطيفة تذكّركِ بقوتكِ وأحلامكِ.','أنا أستحق أن أحقق أحلامي.'],
+
+hobbies:['🧶 Hobbies','اكتشفي هوايات جديدة وتعلمي شيئاً ممتعاً.','الهواية التي أريد تعلمها...'],
+
+stickers:['🎀 Stickers & Icons','اختاري زينة صغيرة ليومكِ: 🌸 🎀 ⭐ 🦋 🤍 🍓']
+
+};
+
+function start(){
+
+let n=document.getElementById('nameInput').value.trim();
+
+if(!n){alert('اكتبي اسمك أولاً 💗');return}
+
+userName=n;localStorage.setItem('girlyName',n);showHome();
+
+}
+
+function showHome(){
+
+document.getElementById('welcome').classList.add('hidden');
+
+document.getElementById('detail').classList.add('hidden');
+
+document.getElementById('home').classList.remove('hidden');
+
+document.getElementById('hello').textContent='مرحباً '+userName+' 💗';
+
+}
+
+function openSection(id){
+
+let s=sections[id];
+
+document.getElementById('home').classList.add('hidden');
+
+document.getElementById('detail').classList.remove('hidden');
+
+let html='<h3>'+s[0]+'</h3><p>'+s[1]+'</p>';
+
+if(id==='stickers'){html+='<p style="font-size:30px">🌸 🎀 ⭐ 🦋 🤍 🍓 🌷 ✨</p>'}
+
+else if(id==='affirmations'){html+='<p>'+s[2]+'</p>'}
+
+else{
+
+html+='<textarea id="entry" rows="4" placeholder="'+s[2]+'"></textarea>';
+
+html+='<button onclick="saveEntry(\''+id+'\')">حفظ 💗</button>';
+
+html+='<div id="saved" style="margin-top:15px"></div>';
+
+let old=localStorage.getItem('entry_'+id);
+
+if(old)html+='<p>آخر ما حفظتِ: '+escapeText(old)+'</p>';
+
+}
+
+document.getElementById('detailContent').innerHTML=html;
+
+}
+
+function saveEntry(id){
+
+let value=document.getElementById('entry').value.trim();
+
+if(!value)return;
+
+if(id==='todo'){
+
+let list=JSON.parse(localStorage.getItem('tasks')||'[]');
+
+list.push(value);localStorage.setItem('tasks',JSON.stringify(list));
+
+document.getElementById('saved').textContent='تمت إضافة المهمة إلى قائمتكِ 💗';
+
+}else{
+
+localStorage.setItem('entry_'+id,value);
+
+document.getElementById('saved').textContent='تم الحفظ بنجاح 💗';
+
+}
+
+}
+
+function escapeText(s){
+
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+}
+
+function goHome(){
+
+document.getElementById('detail').classList.add('hidden');
+
+document.getElementById('home').classList.remove('hidden');
+
+}
+
+if(userName)showHome();
+
+</script>
+
+</body>
+
+</html>
