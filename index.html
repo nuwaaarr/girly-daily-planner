@@ -1,109 +1,243 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fff5f8">
-<meta name="description" content="Girly Daily Planner — Dream it, Plan it, Become her.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fde8ef">
 <title>Girly Daily Planner</title>
 <style>
-:root{--pink:#e9a9c1;--pink2:#f8dce7;--rose:#b85f83;--ink:#59434d;--muted:#9b818c;--cream:#fffaf8;--white:#fff;--line:#f1dfe6;--green:#829b86;--shadow:0 10px 30px rgba(157,91,119,.09)}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8fa,#fffaf6 55%,#fff4f7);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}
-.wrap{max-width:760px;margin:auto;padding:22px 16px 100px}.hidden{display:none!important}
-.brand{text-align:center;margin:14px 0 22px}.brand h1{font-family:Georgia,serif;font-size:27px;letter-spacing:.2px;color:#9e5875;margin:0 0 6px;direction:ltr}.tagline{direction:ltr;color:#a77b8d;font-family:Georgia,serif;font-style:italic;font-size:14px}
-.welcome{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}.welcome-card{width:100%;max-width:440px;background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:28px;padding:34px 24px;box-shadow:var(--shadow);text-align:center}.welcome-card .flower{font-size:35px;margin-bottom:10px}.welcome-card h1{font-family:Georgia,serif;color:#a85d7c;font-size:30px;margin:0 0 8px;direction:ltr}.welcome-card .tagline{font-size:15px;margin-bottom:28px}.welcome-card h2{font-size:23px;margin:0 0 10px}.welcome-card p{line-height:1.9;color:var(--muted);margin:0 0 24px}.field{width:100%;border:1px solid #ecd5df;background:#fffafd;border-radius:14px;padding:14px 15px;outline:none;color:var(--ink)}.field:focus{border-color:var(--pink);box-shadow:0 0 0 3px #fbeaf1}.primary{border:0;border-radius:14px;background:linear-gradient(135deg,#d98eae,#bd6f91);color:#fff;padding:13px 20px;font-weight:700;box-shadow:0 6px 14px #d99ab333}.welcome-card .primary{width:100%;margin-top:13px}.copyright{font-size:11px;color:#b18d9b;line-height:1.8;margin-top:28px;direction:ltr}
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.topbar .mini-brand{font-family:Georgia,serif;color:#a85d7c;font-size:19px;direction:ltr}.date{font-size:12px;color:var(--muted);background:#fff;border:1px solid var(--line);padding:8px 11px;border-radius:20px}
-.greeting{background:linear-gradient(135deg,#fce8ef,#fff1f3 60%,#fff8f1);border:1px solid #f4dce5;border-radius:24px;padding:22px;margin-bottom:14px;position:relative;overflow:hidden}.greeting:after{content:"✿";position:absolute;left:17px;top:8px;font-size:48px;color:#e9b8ca;opacity:.55}.greeting h2{margin:0 0 6px;font-size:22px}.greeting p{margin:0;color:#987b88;font-size:13px}
-.quote{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px 18px;margin-bottom:18px;box-shadow:var(--shadow)}.quote small{color:var(--rose);font-weight:700}.quote p{margin:9px 0 0;line-height:1.7;font-family:Georgia,serif;color:#8b6174}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:23px 2px 12px}.section-head h3{margin:0;font-size:16px}.section-head span{font-size:12px;color:var(--muted)}
-.quick-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{border:1px solid var(--line);background:#fff;border-radius:19px;padding:16px 13px;text-align:right;min-height:105px;box-shadow:0 5px 18px rgba(157,91,119,.045);color:var(--ink);transition:transform .15s}.tile:active{transform:scale(.98)}.tile .ico{font-size:24px;display:block;margin-bottom:8px}.tile strong{font-size:14px;display:block}.tile small{color:var(--muted);font-size:11px;display:block;margin-top:4px}
-.progress-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:16px}.progress-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px}.bar{height:8px;background:#f7e8ee;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e6a7c0,#c7799b);border-radius:10px;width:0}
-.panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;margin-top:14px;box-shadow:var(--shadow)}.back{border:0;background:#fbedf2;color:#a45c7a;border-radius:12px;padding:9px 13px;margin-bottom:14px}.panel h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:12px;margin:0 0 17px;line-height:1.7}
-.rowform{display:flex;gap:8px;margin:10px 0}.rowform .field{min-width:0;flex:1}.add{border:0;background:#f4d8e3;color:#92516e;border-radius:13px;padding:0 15px;font-weight:700;white-space:nowrap}
-.item-list{list-style:none;margin:14px 0 0;padding:0}.item{display:flex;align-items:flex-start;gap:10px;padding:12px 2px;border-bottom:1px solid #f6edf1}.item:last-child{border-bottom:0}.item input[type=checkbox]{accent-color:#c87999;width:18px;height:18px;margin-top:2px}.item .itemtext{flex:1;line-height:1.55;font-size:14px;overflow-wrap:anywhere}.item.done .itemtext{text-decoration:line-through;color:#b49da7}.del{border:0;background:transparent;color:#c69aaa;font-size:18px;padding:0 5px}
-textarea.field{min-height:110px;resize:vertical;line-height:1.7}.save-note{font-size:11px;color:var(--green);margin-top:8px;min-height:16px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:9px}.soft-card{background:#fff8fb;border:1px solid #f3e3e9;border-radius:16px;padding:13px}.soft-card b{display:block;font-size:13px;margin-bottom:6px}.soft-card small{color:var(--muted);font-size:11px}
-.sticker-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.sticker{border:1px solid var(--line);background:#fff8fb;border-radius:13px;padding:9px 12px;font-size:23px}
-.bottom-note{text-align:center;color:#b99aa7;font-size:11px;margin-top:28px;direction:ltr}
-@media(min-width:600px){.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wrap{padding-top:30px}.greeting{padding:27px}}
+:root{--p:#f4a6c0;--pd:#d0457a;--pl:#fde8ef;--c:#fffaf3;--t:#4a3040;--m:#8f6f7d;--g:#d7efe3;--l:#e9e1f7;--y:#fff0c4;--b:#fff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--c);color:var(--t);font-family:"Tajawal","Geeza Pro","Noto Naskh Arabic",system-ui,-apple-system,sans-serif;overflow-x:hidden;font-size:16px;line-height:1.6}
+body{padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background-image:radial-gradient(circle at 90% 0,#ffe3ee 0,transparent 40%),radial-gradient(circle at 0 100%,#ece4fa 0,transparent 40%);background-attachment:fixed}
+#app{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+h1,h2,h3{margin:0;line-height:1.3}
+.card{background:var(--b);border-radius:22px;padding:14px;margin:0 0 12px;box-shadow:0 4px 0 #f6d3df,0 8px 20px rgba(208,69,122,.08);border:2px solid #fbe1ea}
+.card.pink{background:var(--pl)}.card.mint{background:var(--g);border-color:#c3e3d3;box-shadow:0 4px 0 #bfe0cf}.card.lav{background:var(--l);border-color:#d9cdf0;box-shadow:0 4px 0 #d3c6ee}.card.yel{background:var(--y);border-color:#f3e0a0;box-shadow:0 4px 0 #f1dd9a}
+.top{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.top h2{flex:1;font-size:22px}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.btn{background:var(--pd);color:#fff;border-radius:16px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.soft{background:var(--pl);color:var(--pd)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px;border-radius:12px}
+.ico{background:#fff;border:2px solid #fbe1ea;border-radius:12px;min-width:38px;height:38px;font-size:16px}
+input,select,textarea{font:inherit;color:var(--t);background:#fff;border:2px solid #f6d3df;border-radius:14px;padding:10px 12px;width:100%;min-height:44px;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--pd)}
+textarea{min-height:70px;resize:vertical}
+input[type=checkbox]{width:26px;height:26px;min-height:0;accent-color:var(--pd);flex:none}
+input[type=range]{padding:0;accent-color:var(--pd)}
+.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.row>input,.row>select{flex:1}
+.wrap{flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:8px}
+.item{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid #fbe1ea;border-radius:16px;padding:8px 10px;margin:0 0 8px}
+.item .tx{flex:1;word-break:break-word;min-width:0}.item.done .tx{text-decoration:line-through;color:var(--m)}
+.muted{color:var(--m);font-size:14px}
+.bar{height:14px;background:#fff;border:2px solid #f6d3df;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#f7b6cc,var(--pd));border-radius:99px;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{background:#fff;border:2px solid #fbe1ea;border-radius:20px;padding:12px 4px;text-align:center;font-weight:700;font-size:13px;box-shadow:0 3px 0 #f6d3df}
+.tile b{display:block;font-size:28px;font-weight:400}
+.tabs{display:flex;gap:6px;margin:0 0 10px}.tabs button{flex:1;padding:8px 4px;border-radius:12px;background:#fff;border:2px solid #fbe1ea;font-size:14px}.tabs .on{background:var(--pd);color:#fff;border-color:var(--pd)}
+.chip{display:inline-block;background:var(--pl);color:var(--pd);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700}
+.deco{font-size:26px;text-align:center;margin:0 0 8px;letter-spacing:4px}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.imgs div{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid #fbe1ea}.imgs img{width:100%;height:100%;object-fit:cover;display:block}.imgs button{position:absolute;top:4px;left:4px;background:#fff;border-radius:99px;width:28px;height:28px}
+.stk{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.stk button{background:#fff;border:2px solid #fbe1ea;border-radius:12px;font-size:24px;height:46px}
+.welcome{min-height:90vh;display:flex;flex-direction:column;justify-content:center;text-align:center;gap:14px}
+.welcome h1{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:34px;color:var(--pd)}
+.foot{text-align:center;color:var(--m);font-size:13px;margin-top:18px}
+.err{color:#b3261e;font-weight:700;min-height:22px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--t);color:#fff;padding:10px 18px;border-radius:99px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.ov{position:fixed;inset:0;background:rgba(74,48,64,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.ov .card{width:100%;max-width:400px;margin:0}
+.verse{font-size:20px;line-height:2;text-align:center}
 </style>
 </head>
 <body>
-<div id="welcome" class="welcome">
-  <div class="welcome-card">
-    <div class="flower">✿</div>
-    <h1>Girly Daily Planner</h1>
-    <div class="tagline">Dream it, Plan it, Become her.</div>
-    <h2>أهلاً بكِ!</h2>
-    <p>مساحتكِ الصغيرة لأحلامكِ وأهدافكِ وكل الأشياء الجميلة.</p>
-    <label for="userName" style="display:block;text-align:right;margin-bottom:8px;font-size:14px">ما اسمك؟</label>
-    <input id="userName" class="field" placeholder="اكتبي اسمك هنا" maxlength="30" autocomplete="given-name">
-    <button class="primary" onclick="startApp()">يلا نبدأ</button>
-    <div class="copyright">Made with ♡ by Nuwar<br>© 2026 Nuwar. All rights reserved.</div>
-  </div>
-</div>
-<main id="app" class="wrap hidden">
-  <div class="topbar"><div class="mini-brand">Girly Daily Planner</div><div class="date" id="todayDate"></div></div>
-  <section id="home">
-    <div class="greeting"><h2 id="helloName">أهلاً بكِ!</h2><p>خطوة صغيرة كل يوم تصنع فرقاً كبيراً.</p></div>
-    <div class="quote"><small>♡ تذكير اليوم</small><p id="dailyQuote">أنتِ لا تحتاجين أن تكوني مثالية، فقط استمري في المحاولة.</p></div>
-    <div class="section-head"><h3>مساحتكِ لهذا اليوم</h3><span id="taskCount">0 مهام مكتملة</span></div>
-    <div class="progress-card"><div class="progress-row"><b>إنجازات اليوم</b><span id="progressText">0%</span></div><div class="bar"><i id="progressBar"></i></div></div>
-    <div class="section-head"><h3>أقسامكِ</h3><span>اختاري ما تريدين تنظيمه</span></div>
-    <div class="quick-grid">
-      <button class="tile" onclick="openSection('vision')"><span class="ico">🎀</span><strong>Vision Board</strong><small>رؤيتكِ وأهدافكِ</small></button>
-      <button class="tile" onclick="openSection('todo')"><span class="ico">♡</span><strong>To-do List</strong><small>مهامكِ وإنجازاتكِ</small></button>
-      <button class="tile" onclick="openSection('routine')"><span class="ico">🌷</span><strong>Daily Routine</strong><small>عاداتكِ اليومية</small></button>
-      <button class="tile" onclick="openSection('study')"><span class="ico">📚</span><strong>Study</strong><small>خطتكِ للمذاكرة</small></button>
-      <button class="tile" onclick="openSection('cooking')"><span class="ico">🍓</span><strong>Cooking</strong><small>وصفات وأفكار</small></button>
-      <button class="tile" onclick="openSection('spiritual')"><span class="ico">☾</span><strong>Spiritual Corner</strong><small>مساحتكِ الروحية</small></button>
-      <button class="tile" onclick="openSection('affirmations')"><span class="ico">🦢</span><strong>Affirmations</strong><small>كلمات إيجابية</small></button>
-      <button class="tile" onclick="openSection('hobbies')"><span class="ico">🧶</span><strong>Hobbies</strong><small>هوايات وتجارب جديدة</small></button>
-      <button class="tile" onclick="openSection('stickers')"><span class="ico">✨</span><strong>Stickers & Icons</strong><small>لمساتكِ الخاصة</small></button>
-    </div>
-    <div class="section-head"><h3>مساحة لطيفة</h3><span>اكتبي شيئاً يسعدكِ</span></div>
-    <div class="panel"><textarea id="dailyNote" class="field" placeholder="ما الشيء الجميل الذي تريدين تذكّره اليوم؟" oninput="saveText('dailyNote')"></textarea><div class="save-note" id="dailyNoteStatus"></div></div>
-    <div class="bottom-note">Made with ♡ by Nuwar</div>
-  </section>
-  <section id="sectionView" class="hidden">
-    <button class="back" onclick="goHome()">← العودة للرئيسية</button>
-    <div class="panel" id="sectionContent"></div>
-  </section>
-</main>
+<div id="app"></div>
+<div id="toast"></div>
 <script>
-const sections={
- vision:{title:'Vision Board',desc:'اجعلي أحلامكِ واضحة، ثم حوّليها إلى خطوات صغيرة.',placeholder:'اكتبي رؤيتكِ لهذه السنة وأهم الأشياء التي تتمنين تحقيقها...',label:'رؤيتي وأهدافي'},
- todo:{title:'To-do List',desc:'أضيفي مهامكِ، واحتفلي بكل مهمة تنجزينها.',list:true,placeholder:'مثلاً: قراءة 10 صفحات'},
- routine:{title:'Daily Routine',desc:'ابني روتيناً يناسب يومكِ، وليس يوم شخص آخر.',list:true,placeholder:'أضيفي عادة جديدة، مثل شرب الماء أو ترتيب السرير'},
- study:{title:'Study',desc:'قسّمي مذاكرتكِ إلى جلسات صغيرة مع استراحات.',list:true,placeholder:'المادة أو المهمة الدراسية'},
- cooking:{title:'Cooking',desc:'احتفظي بأفكار الوجبات والوصفات التي تريدين تجربتها.',list:true,placeholder:'اسم وصفة أو فكرة وجبة'},
- spiritual:{title:'Spiritual Corner',desc:'مساحة لأهدافكِ وأورادكِ وملاحظاتكِ الإيمانية. تحققي من نصوص الآيات والأذكار من مصدر موثوق قبل إضافتها.',list:true,placeholder:'مثلاً: أذكار الصباح، ورد القرآن'},
- affirmations:{title:'Affirmations',desc:'اكتبي عبارات تحبين تذكير نفسكِ بها.',placeholder:'أنا أستحق أن أتعلم وأنمو...'},
- hobbies:{title:'Hobbies',desc:'جرّبي شيئاً جديداً ودوّني ما تتعلمينه.',list:true,placeholder:'هواية أو مهارة أريد تجربتها'},
- stickers:{title:'Stickers & Icons',desc:'اختاري الرموز التي تعبّر عن مزاجكِ وانسخيها لتزيين ملاحظاتكِ.',stickers:true}
-};
-let current='';let store={};
-function load(){try{store=JSON.parse(localStorage.getItem('gdp_data')||'{}')}catch(e){store={}}}
-function persist(){localStorage.setItem('gdp_data',JSON.stringify(store))}
-function startApp(){const n=document.getElementById('userName').value.trim();if(!n){document.getElementById('userName').focus();return}localStorage.setItem('gdp_name',n);showApp()}
-function showApp(){load();const n=localStorage.getItem('gdp_name')||'';document.getElementById('welcome').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('helloName').textContent='أهلاً يا '+n+'!';document.getElementById('todayDate').textContent=new Intl.DateTimeFormat('ar',{weekday:'long',day:'numeric',month:'long'}).format(new Date());document.getElementById('userName').value=n;document.getElementById('dailyNote').value=store.dailyNote||'';updateProgress()}
-function openSection(key){current=key;const s=sections[key];let h='<h2>'+s.title+'</h2><p class="sub">'+s.desc+'</p>';
-if(s.list){h+='<div class="rowform"><input id="newItem" class="field" placeholder="'+s.placeholder.replace(/"/g,'&quot;')+'"><button class="add" onclick="addItem()">إضافة +</button></div><ul class="item-list" id="itemList"></ul>'}
-else if(s.stickers){h+='<div class="sticker-row">'+['🎀','♡','✿','🌷','🦢','✨','🍓','☁️','🧸','💌','⭐','🌸','🩰','🪞','🦋','☾','🤍','💗'].map(x=>'<button class="sticker" onclick="copySticker(\\''+x+'\\')">'+x+'</button>').join('')+'</div><p class="sub" id="copyStatus" style="margin-top:14px">اضغطي على أي رمز لنسخه.</p>'}
-else{h+='<label style="display:block;font-size:13px;margin-bottom:8px">'+s.label+'</label><textarea id="sectionText" class="field" placeholder="'+s.placeholder.replace(/"/g,'&quot;')+'" oninput="saveSectionText()"></textarea><div class="save-note" id="sectionStatus"></div>'}
-document.getElementById('sectionContent').innerHTML=h;document.getElementById('home').classList.add('hidden');document.getElementById('sectionView').classList.remove('hidden');
-if(s.list)renderList();if(!s.list&&!s.stickers)document.getElementById('sectionText').value=store[key+'_text']||''}
-function goHome(){document.getElementById('sectionView').classList.add('hidden');document.getElementById('home').classList.remove('hidden');updateProgress()}
-function addItem(){const input=document.getElementById('newItem');const val=input.value.trim();if(!val)return;store[current+'_items']=store[current+'_items']||[];store[current+'_items'].push({text:val,done:false});persist();input.value='';renderList();updateProgress()}
-function renderList(){const list=document.getElementById('itemList');if(!list)return;const items=store[current+'_items']||[];list.innerHTML=items.length?items.map((it,i)=>'<li class="item '+(it.done?'done':'')+'"><input type="checkbox" '+(it.done?'checked':'')+' onchange="toggleItem('+i+',this.checked)"><span class="itemtext">'+escapeHTML(it.text)+'</span><button class="del" aria-label="حذف" onclick="deleteItem('+i+')">×</button></li>').join(''):'<li class="sub">لا توجد عناصر بعد. أضيفي أول عنصر لكِ.</li>'}
-function toggleItem(i,v){store[current+'_items'][i].done=v;persist();renderList();updateProgress()}
-function deleteItem(i){store[current+'_items'].splice(i,1);persist();renderList();updateProgress()}
-function saveSectionText(){store[current+'_text']=document.getElementById('sectionText').value;persist();document.getElementById('sectionStatus').textContent='تم الحفظ تلقائياً ♡'}
-function saveText(id){store[id]=document.getElementById(id).value;persist();document.getElementById(id+'Status').textContent='تم الحفظ تلقائياً ♡'}
-function updateProgress(){let all=0,done=0;['todo','routine','study','cooking','spiritual','hobbies'].forEach(k=>(store[k+'_items']||[]).forEach(x=>{all++;if(x.done)done++}));const pct=all?Math.round(done/all*100):0;document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('taskCount').textContent=done+' من '+all+' مكتملة'}
-function copySticker(x){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(()=>document.getElementById('copyStatus').textContent='تم نسخ '+x+' — الصقيه في ملاحظاتكِ.').catch(()=>document.getElementById('copyStatus').textContent='يمكنكِ تحديد الرمز ونسخه: '+x)}else document.getElementById('copyStatus').textContent='انسخي هذا الرمز: '+x}
-function escapeHTML(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-(function(){load();if(localStorage.getItem('gdp_name'))showApp();else document.getElementById('userName').value='';})();
+(function(){
+"use strict";
+var K="girly_daily_planner_v1";
+var AREAS=["Religion","Health","Self-care","Personal Growth","Relationships","Study & Career","Finance","Lifestyle","Travel","Experiences","Hobbies","Fitness"];
+var DEF_AFF=["أنا أستحق كل الأشياء الجميلة التي أعمل من أجلها.","كل خطوة صغيرة تقرّبني من أحلامي.","أنا هادئة وقوية وقادرة على البدء من جديد.","أختار اليوم أن أكون لطيفة مع نفسي.","أحلامي تستحق وقتي وجهدي.","أنا أتطور كل يوم، حتى لو لم أشعر بذلك.","الخير يأتي في وقته المناسب."];
+var VERSES=[["الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُم بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ","الرعد",28],["فَإِنَّ مَعَ الْعُسْرِ يُسْرًا","الشرح",5],["إِنَّ مَعَ الْعُسْرِ يُسْرًا","الشرح",6],["وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ","الضحى",5]];
+var DEF_SPIRIT=["أذكار الصباح","أذكار المساء","ورد القرآن","صلاة الضحى","الاستغفار"];
+var STK=["🌸","🌷","🌺","🌼","💐","🎀","💖","💗","💕","✨","⭐","🌟","🦋","🐰","🧸","🍓","🍒","🍑","🍰","🧁","🍪","☕","🌙","☁️","🌈","🌿","🍀","📚","✏️","📝","💌","🎧","🎨","🧶","📷","✈️","🕌","🤍","💜","🫶"];
+var SEC=[["vision","🌸","Vision Board"],["todo","✅","To-do"],["routine","☀️","Daily Routine"],["study","📚","Study"],["cook","🍰","Cooking"],["spirit","🌙","Spiritual"],["aff","💌","Affirmations"],["hob","🎨","Hobbies"],["stick","🎀","Stickers"]];
+var DECO_KEYS=[["home","الرئيسية"],["vision","Vision Board"],["todo","To-do"],["routine","Daily Routine"],["study","Study"],["cook","Cooking"],["spirit","Spiritual"],["aff","Affirmations"],["hob","Hobbies"]];
+var app=document.getElementById("app"),tEl=document.getElementById("toast"),cur="home",tmr=0;
+function arr(x){return Array.isArray(x)?x.filter(function(o){return o&&typeof o==="object"}):[]}
+function obj(x){return x&&typeof x==="object"&&!Array.isArray(x)?x:{}}
+function str(x,d){return typeof x==="string"?x:(d||"")}
+function L(a){return arr(a).map(function(o){o.id=str(o.id)||id();o.t=str(o.t);o.s=str(o.s);return o})}
+function load(){var r={};try{r=obj(JSON.parse(localStorage.getItem(K)))}catch(e){r={}}
+var s={name:str(r.name).trim(),vTitle:str(r.vTitle,"رؤيتي لهذا العام"),areas:Array.isArray(r.areas)?r.areas.filter(function(a){return typeof a==="string"}):[],goals:L(r.goals),imgs:arr(r.imgs).filter(function(o){return/^data:image\//.test(str(o.src))}).map(function(o){o.id=str(o.id)||id();return o}),todos:L(r.todos),routine:L(r.routine),subjects:arr(r.subjects).map(function(o){o.id=str(o.id)||id();o.n=str(o.n);return o}),sessions:arr(r.sessions),recipes:L(r.recipes),spirit:null,affs:L(r.affs),hobbies:L(r.hobbies),deco:{},verse:Number(r.verse)||0};
+var dk=obj(r.deco);Object.keys(dk).forEach(function(k){if(Array.isArray(dk[k]))s.deco[k]=dk[k].filter(function(e){return typeof e==="string"})});
+s.spirit=Array.isArray(r.spirit)?L(r.spirit):DEF_SPIRIT.map(function(t){return{id:id(),t:t,log:{}}});
+return s}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+var S=load();
+function save(){try{localStorage.setItem(K,JSON.stringify(S));return true}catch(e){toast("المساحة ممتلئة. احذفي بعض الصور ثم حاولي مرة أخرى");return false}}
+function commit(m){var r=save();render();if(r&&m)toast(m)}
+function toast(m){tEl.textContent=m;tEl.className="on";clearTimeout(tmr);tmr=setTimeout(function(){tEl.className=""},2200)}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dayNum(){return Math.floor(Date.now()/864e5)}
+function h(t,a){var e=document.createElement(t),k;a=a||{};for(k in a){var v=a[k];if(k==="class")e.className=v;else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),v);else if(k==="value"||k==="checked")e[k]=v;else if(v!==false&&v!=null)e.setAttribute(k,v)}
+for(var i=2;i<arguments.length;i++)add(e,arguments[i]);return e}
+function add(e,c){if(Array.isArray(c))c.forEach(function(x){add(e,x)});else if(c!=null&&c!==false)e.appendChild(c.nodeType?c:document.createTextNode(String(c)))}
+function go(v){cur=v;render();window.scrollTo(0,0)}
+function bar(p){return h("div",{class:"bar"},h("i",{style:"width:"+Math.max(0,Math.min(100,p))+"%"}))}
+function pct(a,b){return b?Math.round(a*100/b):0}
+function del(list,x){var i=list.indexOf(x);if(i>-1)list.splice(i,1)}
+function ask(title,val,cb){var inp=h("input",{value:str(val),maxlength:"300"});var ov=h("div",{class:"ov"});
+function close(){ov.remove()}
+function ok(){var v=inp.value.trim();if(!v){toast("اكتبي شيئاً أولاً");return}close();cb(v)}
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")ok()});
+ov.appendChild(h("div",{class:"card"},h("h3",{},title),h("div",{class:"col",style:"margin-top:10px"},inp,h("div",{class:"row"},h("button",{class:"btn",onclick:ok},"حفظ"),h("button",{class:"btn soft",onclick:close},"إلغاء")))));
+document.body.appendChild(ov);inp.focus();inp.select()}
+function addBar(ph,btn,fn,extra){var inp=h("input",{placeholder:ph,maxlength:"200"});
+function go2(){var v=inp.value.trim();if(!v){toast("اكتبي شيئاً أولاً");return}if(fn(v)!==false){inp.value=""}}
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")go2()});
+return h("div",{class:"row wrap"},extra||null,inp,h("button",{class:"btn",onclick:go2},btn))}
+function deco(k){var a=Array.isArray(S.deco[k])?S.deco[k]:[];return a.length?h("div",{class:"deco"},a.join(" ")):null}
+function page(title,key){var box=h("div",{});box.appendChild(h("div",{class:"top"},h("button",{class:"btn soft sm",onclick:function(){go("home")}},"🏠 الرئيسية"),h("h2",{},title)));var d=deco(key);if(d)box.appendChild(d);for(var i=2;i<arguments.length;i++)add(box,arguments[i]);box.appendChild(foot());return box}
+function foot(){return h("div",{class:"foot"},h("div",{},"Made with ♡ by Nuwar"),h("div",{},"© 2026 Nuwar. All rights reserved."))}
+function T(o){return(o.s?o.s+" ":"")+o.t}
+function sure(q,fn){var ov=h("div",{class:"ov"});function c(){ov.remove()}ov.appendChild(h("div",{class:"card"},h("h3",{},q),h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn",onclick:function(){c();fn()}},"نعم، احذفي"),h("button",{class:"btn soft",onclick:c},"إلغاء"))));document.body.appendChild(ov)}
+function pickSt(o){var ov=h("div",{class:"ov"});function c(){ov.remove()}
+var g=h("div",{class:"stk"},STK.map(function(e){return h("button",{onclick:function(){o.s=e;c();commit("تمت إضافة الملصق")}},e)}));
+ov.appendChild(h("div",{class:"card",style:"max-height:80vh;overflow:auto"},h("b",{},"اختاري ملصقاً لهذا العنصر"),g,h("div",{class:"row",style:"margin-top:10px"},h("button",{class:"btn soft",onclick:function(){delete o.s;c();commit("تمت الإزالة")}},"بدون ملصق"),h("button",{class:"btn soft",onclick:c},"إغلاق"))));document.body.appendChild(ov)}
+function rowBtns(onEdit,onDel,o){var b=[];if(o)b.push(h("button",{class:"ico","aria-label":"ملصق",onclick:function(){pickSt(o)}},"🎀"));b.push(h("button",{class:"ico","aria-label":"تعديل",onclick:onEdit},"✏️"),h("button",{class:"ico","aria-label":"حذف",onclick:onDel},"🗑️"));return b}
+function rm(list,x,msg){sure("هل تريدين حذف هذا العنصر؟",function(){del(list,x);commit(msg||"تم الحذف")})}
+function render(){app.textContent="";var v=S.name?(VIEWS[cur]||VIEWS.home):welcome();app.appendChild(v())}
+/* ---------- welcome ---------- */
+function welcome(){return function(){var inp=h("input",{placeholder:"اكتبي اسمك هنا",maxlength:"40",autocomplete:"off"}),err=h("div",{class:"err"});
+function start(){var v=inp.value.trim();if(!v){err.textContent="اكتبي اسمك أولاً للمتابعة";inp.focus();return}S.name=v;if(save()){cur="home";render()}else{S.name=""}}
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")start()});
+return h("div",{class:"welcome"},h("div",{style:"font-size:54px"},"🎀"),h("h1",{},"Girly Daily Planner"),h("div",{class:"muted",style:"font-family:Georgia,serif;font-style:italic"},"Dream it, Plan it, Become her."),
+h("div",{class:"card pink col"},h("h2",{},"أهلاً بكِ!"),h("div",{},"مساحتكِ الصغيرة لأحلامكِ وأهدافكِ وكل الأشياء الجميلة."),h("label",{style:"font-weight:700;text-align:right"},"ما اسمك؟"),inp,err,h("button",{class:"btn",onclick:start},"يلا نبدأ")),foot())}}
+/* ---------- home ---------- */
+function todayAff(){var l=DEF_AFF.concat(S.affs.map(function(a){return str(a.t)}).filter(Boolean));return l[dayNum()%l.length]}
+function home(){var done=S.todos.filter(function(t){return t.d}).length,p=pct(done,S.todos.length),dt="";
+try{dt=new Date().toLocaleDateString("ar",{weekday:"long",year:"numeric",month:"long",day:"numeric"})}catch(e){dt=today()}
+var open=S.goals.filter(function(g){return!g.done}).slice(0,3);
+var box=h("div",{});
+box.appendChild(h("div",{class:"top"},h("div",{style:"flex:1"},h("h2",{},"أهلاً "+S.name+" 🌸"),h("div",{class:"muted"},dt)),h("button",{class:"ico","aria-label":"تغيير الاسم",onclick:function(){ask("غيّري اسمك",S.name,function(v){S.name=v;commit("تم تغيير الاسم")})}},"✏️"),h("button",{class:"ico","aria-label":"خروج",onclick:function(){S.name="";commit()}},"🚪")));
+var d=deco("home");if(d)box.appendChild(d);
+box.appendChild(h("div",{class:"card pink"},h("div",{class:"chip"},"توكيد اليوم 💌"),h("p",{style:"font-size:19px;margin:8px 0 0;font-weight:700"},todayAff())));
+box.appendChild(h("div",{class:"card mint"},h("div",{class:"row"},h("b",{style:"flex:1"},"مهام اليوم"),h("span",{},done+" / "+S.todos.length+" ("+p+"%)")),bar(p),h("button",{class:"btn sm soft",style:"margin-top:8px",onclick:function(){go("todo")}},"افتحي المهام")));
+var vb=h("div",{class:"card lav"},h("b",{},"✨ "+S.vTitle));
+if(open.length)open.forEach(function(g){vb.appendChild(h("div",{class:"muted"},"• "+g.t))});else vb.appendChild(h("div",{class:"muted"},"ابدئي بإضافة أول هدف لكِ"));
+if(S.imgs.length){var im=h("div",{class:"imgs",style:"margin-top:8px"});S.imgs.slice(0,3).forEach(function(x){im.appendChild(h("div",{},h("img",{src:str(x.src),alt:""})))});vb.appendChild(im)}
+vb.appendChild(h("button",{class:"btn sm soft",style:"margin-top:8px",onclick:function(){go("vision")}},"افتحي Vision Board"));box.appendChild(vb);
+var g=h("div",{class:"grid"});SEC.forEach(function(s){g.appendChild(h("button",{class:"tile",onclick:function(){go(s[0])}},h("b",{},s[1]),s[2]))});box.appendChild(g);box.appendChild(foot());return box}
+/* ---------- vision ---------- */
+var vArea="الكل";
+function vision(){var all=AREAS.concat(S.areas);
+var title=h("div",{class:"card pink"},h("div",{class:"row"},h("b",{style:"flex:1"},S.vTitle),h("button",{class:"ico",onclick:function(){ask("عنوان رؤيتك",S.vTitle,function(v){S.vTitle=v;commit()})}},"✏️")));
+var sel=h("select",{},all.map(function(a){return h("option",{value:a},a)})),term=h("select",{},h("option",{value:"سنوي"},"هدف سنوي"),h("option",{value:"ربع سنوي"},"هدف ربع سنوي"));
+var gi=h("input",{placeholder:"اكتبي حلمك أو هدفك",maxlength:"200"});
+function addG(){var v=gi.value.trim();if(!v){toast("اكتبي الهدف أولاً");return}S.goals.push({id:id(),area:sel.value,term:term.value,t:v,done:false});commit("تمت إضافة الهدف")}
+gi.addEventListener("keydown",function(e){if(e.key==="Enter")addG()});
+var form=h("div",{class:"card col"},h("b",{},"هدف جديد"),sel,term,gi,h("button",{class:"btn",onclick:addG},"إضافة الهدف"));
+var area=addBar("مجال مخصص جديد","إضافة",function(v){if(all.indexOf(v)>-1){toast("هذا المجال موجود");return false}S.areas.push(v);commit("تمت إضافة المجال")});
+var chips=h("div",{class:"row wrap",style:"margin-bottom:10px"},["الكل"].concat(all).map(function(a){return h("button",{class:"btn sm "+(a===vArea?"":"soft"),onclick:function(){vArea=a;render()}},a)}));
+var list=h("div",{});var gs=S.goals.filter(function(g){return vArea==="الكل"||g.area===vArea});
+if(!gs.length)list.appendChild(h("div",{class:"muted"},"لا توجد أهداف هنا بعد. أضيفي أول هدف 🌷"));
+gs.forEach(function(g){list.appendChild(h("div",{class:"item"+(g.done?" done":"")},h("input",{type:"checkbox",checked:!!g.done,onchange:function(){g.done=!g.done;commit()}}),h("div",{class:"tx"},T(g),h("div",{},h("span",{class:"chip"},str(g.area)),"  ",h("span",{class:"muted"},str(g.term)))),rowBtns(function(){editGoal(g,all)},function(){rm(S.goals,g)},g)))});
+var file=h("input",{type:"file",accept:"image/*",multiple:"multiple",style:"display:none",onchange:function(){addImgs(file.files)}});
+var ims=h("div",{class:"imgs"});S.imgs.forEach(function(x){ims.appendChild(h("div",{},h("img",{src:str(x.src),alt:""}),h("button",{"aria-label":"حذف الصورة",onclick:function(){rm(S.imgs,x)}},"✕")))});
+var pics=h("div",{class:"card"},h("div",{class:"row"},h("b",{style:"flex:1"},"صور الإلهام"),h("button",{class:"btn sm",onclick:function(){file.click()}},"+ صورة")),file,S.imgs.length?ims:h("div",{class:"muted"},"أضيفي صوراً من جهازك لرؤيتك"));
+return page("Vision Board 🌸","vision",title,form,h("div",{class:"card"},h("b",{},"مجال جديد"),area,S.areas.length?h("div",{class:"areas",style:"margin-top:10px"},h("div",{class:"muted",style:"margin-bottom:6px"},"مجالاتي المخصصة"),S.areas.map(function(a){var n=S.goals.filter(function(g){return g.area===a}).length;return h("div",{class:"item"},h("div",{class:"tx"},a,h("div",{class:"muted"},n+" هدف")),h("button",{class:"ico","aria-label":"حذف المجال",onclick:function(){delArea(a)}},"🗑️"))})):null),chips,list,pics)}
+function editGoal(g,all){var ar=all.slice(),cA=str(g.area)||ar[0];if(ar.indexOf(cA)<0)ar.push(cA);
+var inp=h("input",{value:str(g.t),maxlength:"200"}),sa=h("select",{},ar.map(function(a){return h("option",{value:a},a)})),st=h("select",{},h("option",{value:"سنوي"},"هدف سنوي"),h("option",{value:"ربع سنوي"},"هدف ربع سنوي"));
+sa.value=cA;st.value=g.term==="ربع سنوي"?"ربع سنوي":"سنوي";
+var ov=h("div",{class:"ov"});function c(){ov.remove()}
+function ok(){var v=inp.value.trim();if(!v){toast("اكتبي الهدف أولاً");return}g.t=v;g.area=sa.value;g.term=st.value;c();commit("تم تحديث الهدف")}
+inp.addEventListener("keydown",function(e){if(e.key==="Enter")ok()});
+ov.appendChild(h("div",{class:"card"},h("h3",{},"تعديل الهدف"),h("div",{class:"col",style:"margin-top:10px"},inp,sa,st,h("div",{class:"row"},h("button",{class:"btn",onclick:ok},"حفظ"),h("button",{class:"btn soft",onclick:c},"إلغاء")))));
+document.body.appendChild(ov);inp.focus()}
+function delArea(a){var gs=S.goals.filter(function(g){return g.area===a});
+function finish(to){if(to)gs.forEach(function(g){g.area=to});del(S.areas,a);if(vArea===a)vArea="الكل";commit("تم حذف المجال")}
+if(!gs.length){sure("حذف المجال «"+a+"»؟",function(){finish("")});return}
+var tg=AREAS.concat(S.areas).filter(function(x){return x!==a}),sel=h("select",{},tg.map(function(x){return h("option",{value:x},x)})),ov=h("div",{class:"ov"});function c(){ov.remove()}
+ov.appendChild(h("div",{class:"card"},h("h3",{},"المجال «"+a+"» فيه "+gs.length+" هدف"),h("div",{class:"muted",style:"margin:6px 0 10px"},"لن يُحذف أي هدف. اختاري المجال الذي ستُنقل إليه الأهداف قبل حذف هذا المجال."),h("div",{class:"col"},sel,h("div",{class:"row"},h("button",{class:"btn",onclick:function(){var to=sel.value;c();finish(to)}},"انقلي الأهداف واحذفي المجال"),h("button",{class:"btn soft",onclick:c},"إلغاء")))));
+document.body.appendChild(ov)}
+function addImgs(files){var n=0,arrF=Array.prototype.slice.call(files||[]);
+if(!arrF.length)return;
+arrF.forEach(function(f){if(!/^image\//.test(f.type)){toast("اختاري ملف صورة فقط");return}
+var r=new FileReader();r.onerror=function(){toast("تعذّرت قراءة الصورة")};
+r.onload=function(){var im=new Image();im.onerror=function(){toast("تعذّر فتح هذه الصورة")};
+im.onload=function(){try{var m=640,w=im.width,hh=im.height,k=Math.min(1,m/Math.max(w,hh)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(hh*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+var o={id:id(),src:c.toDataURL("image/jpeg",.7)};S.imgs.push(o);if(save()){n++;render();toast("تمت إضافة الصورة")}else{del(S.imgs,o)}}catch(e){toast("تعذّرت معالجة الصورة")}};
+im.src=r.result};r.readAsDataURL(f)})}
+/* ---------- todo ---------- */
+var tf="all";
+function todo(){var done=S.todos.filter(function(t){return t.d}).length,p=pct(done,S.todos.length);
+var top=h("div",{class:"card mint"},h("div",{class:"row"},h("b",{style:"flex:1"},"نسبة الإنجاز"),h("span",{},p+"%")),bar(p),h("div",{class:"muted"},done+" مكتملة من "+S.todos.length));
+var ab=addBar("مهمة جديدة","إضافة",function(v){S.todos.push({id:id(),t:v,d:false});commit("تمت إضافة المهمة")});
+var tabs=h("div",{class:"tabs"},[["all","الكل"],["open","غير مكتملة"],["done","مكتملة"]].map(function(x){return h("button",{class:tf===x[0]?"on":"",onclick:function(){tf=x[0];render()}},x[1])}));
+var ls=S.todos.filter(function(t){return tf==="all"||(tf==="done"?t.d:!t.d)}),list=h("div",{});
+if(!ls.length)list.appendChild(h("div",{class:"muted"},"لا توجد مهام هنا ✨"));
+ls.forEach(function(t){list.appendChild(h("div",{class:"item"+(t.d?" done":"")},h("input",{type:"checkbox",checked:!!t.d,onchange:function(){t.d=!t.d;commit()}}),h("div",{class:"tx"},T(t)),rowBtns(function(){ask("عدّلي المهمة",t.t,function(v){t.t=v;commit()})},function(){rm(S.todos,t)},t)))});
+return page("To-do List ✅","todo",top,h("div",{class:"card"},ab),tabs,list)}
+/* ---------- routine ---------- */
+function routine(){var d=today(),items=S.routine.slice().sort(function(a,b){return str(a.time).localeCompare(str(b.time))});
+function isOn(x,dt){return!!obj(x.log)[dt]}
+var done=S.routine.filter(function(x){return isOn(x,d)}).length,p=pct(done,S.routine.length);
+var tm=h("input",{type:"time",value:"08:00",style:"max-width:130px"}),ab=addBar("عادة يومية جديدة","إضافة",function(v){S.routine.push({id:id(),t:v,time:tm.value||"08:00",log:{}});commit("تمت إضافة العادة")},tm);
+var week=h("div",{class:"row",style:"justify-content:space-between;margin-top:8px"});
+for(var i=6;i>=0;i--){(function(i){var dd=new Date(Date.now()-i*864e5),k=dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2),n=S.routine.filter(function(x){return isOn(x,k)}).length,q=pct(n,S.routine.length);
+week.appendChild(h("div",{class:"muted",style:"text-align:center"},q>=100&&S.routine.length?"🌸":q>0?"🌱":"·",h("div",{style:"font-size:11px"},String(dd.getDate()))))})(i)}
+var top=h("div",{class:"card mint"},h("div",{class:"row"},h("b",{style:"flex:1"},"التزام اليوم"),h("span",{},p+"%")),bar(p),h("div",{class:"muted"},"آخر 7 أيام"),week);
+var list=h("div",{});if(!items.length)list.appendChild(h("div",{class:"muted"},"أضيفي أول عادة ليومك ☀️"));
+items.forEach(function(x){x.log=obj(x.log);list.appendChild(h("div",{class:"item"+(isOn(x,d)?" done":"")},h("input",{type:"checkbox",checked:isOn(x,d),onchange:function(){if(x.log[d])delete x.log[d];else x.log[d]=true;commit()}}),h("div",{class:"tx"},T(x),h("div",{},h("span",{class:"chip"},"🕐 "+str(x.time)))),rowBtns(function(){ask("عدّلي العادة",x.t,function(v){x.t=v;commit()})},function(){rm(S.routine,x)},x)))});
+return page("Daily Routine ☀️","routine",top,h("div",{class:"card"},ab),list)}
+/* ---------- study ---------- */
+function study(){var d=today(),sess=S.sessions,tot=sess.reduce(function(a,s){return a+(Number(s.min)||0)},0),td=sess.filter(function(s){return s.date===d}).reduce(function(a,s){return a+(Number(s.min)||0)},0),stars=Math.floor(tot/30);
+var top=h("div",{class:"card yel"},h("div",{class:"row"},h("b",{style:"flex:1"},"هدف اليوم: 60 دقيقة"),h("span",{},td+" د")),bar(pct(td,60)),h("div",{style:"margin-top:6px"},td>=60?"🎉 أحسنتِ! حققتِ هدف اليوم":"باقي "+(60-td)+" دقيقة لتحقيق الهدف"),h("div",{class:"muted"},"نجومك: "+(stars?"⭐".repeat(Math.min(stars,30)):"لا شيء بعد")+" ("+tot+" دقيقة، نجمة لكل 30 دقيقة)"));
+var sub=addBar("مادة دراسية جديدة","إضافة",function(v){S.subjects.push({id:id(),n:v});commit("تمت إضافة المادة")});
+var sl=h("div",{});S.subjects.forEach(function(s){var m=sess.filter(function(x){return x.sub===s.id}).reduce(function(a,x){return a+(Number(x.min)||0)},0);sl.appendChild(h("div",{class:"item"},h("div",{class:"tx"},s.n,h("div",{class:"muted"},m+" دقيقة")),rowBtns(function(){ask("عدّلي اسم المادة",s.n,function(v){s.n=v;commit()})},function(){rm(S.subjects,s)})))});
+var ss=h("select",{},S.subjects.map(function(s){return h("option",{value:s.id},s.n)})),mi=h("input",{type:"number",min:"1",max:"600",value:"25",inputmode:"numeric",style:"max-width:100px"});
+var sf=S.subjects.length?h("div",{class:"row"},ss,mi,h("span",{class:"muted"},"دقيقة"),h("button",{class:"btn",onclick:function(){var m=Math.round(Number(mi.value));if(!(m>=1&&m<=600)){toast("اكتبي مدة صحيحة بين 1 و600 دقيقة");return}S.sessions.push({id:id(),sub:ss.value,min:m,date:d});commit("تم تسجيل الجلسة ⭐")}},"سجّلي")):h("div",{class:"muted"},"أضيفي مادة أولاً لتسجيل جلسة مذاكرة");
+var rl=h("div",{});sess.filter(function(s){return s.date===d}).forEach(function(s){var sb=S.subjects.filter(function(x){return x.id===s.sub})[0];rl.appendChild(h("div",{class:"item"},h("div",{class:"tx"},(sb?sb.n:"مادة محذوفة")+" · "+s.min+" دقيقة"),h("button",{class:"ico",onclick:function(){rm(S.sessions,s)}},"🗑️")))});
+return page("Study 📚","study",top,h("div",{class:"card"},h("b",{},"المواد"),sub,sl),h("div",{class:"card"},h("b",{},"جلسة مذاكرة جديدة"),sf),h("div",{class:"card"},h("b",{},"جلسات اليوم"),rl.children.length?rl:h("div",{class:"muted"},"لا توجد جلسات اليوم")))}
+/* ---------- cooking ---------- */
+function cook(){var ti=h("input",{placeholder:"اسم الوجبة أو الوصفة",maxlength:"120"}),no=h("textarea",{placeholder:"ملاحظات أو مكونات (اختياري)",maxlength:"1000"});
+function addR(made){var v=ti.value.trim();if(!v){toast("اكتبي اسم الوصفة أولاً");return}S.recipes.push({id:id(),t:v,note:no.value.trim(),made:made,date:made?today():""});commit("تمت الإضافة")}
+var f=h("div",{class:"card col"},h("b",{},"وصفة أو وجبة جديدة"),ti,no,h("div",{class:"row"},h("button",{class:"btn",onclick:function(){addR(false)}},"أريد تجربتها"),h("button",{class:"btn soft",onclick:function(){addR(true)}},"أعددتها")));
+function sec(title,made){var l=S.recipes.filter(function(r){return!!r.made===made}),b=h("div",{class:"card"},h("b",{},title+" ("+l.length+")"));if(!l.length)b.appendChild(h("div",{class:"muted"},"لا يوجد شيء هنا بعد"));
+l.forEach(function(r){var ta=h("textarea",{value:str(r.note),placeholder:"ملاحظاتي",maxlength:"1000",onchange:function(){r.note=ta.value;if(save())toast("تم حفظ الملاحظة")}});
+b.appendChild(h("div",{class:"item",style:"flex-direction:column;align-items:stretch"},h("div",{class:"row"},h("div",{class:"tx",style:"font-weight:700"},T(r),r.date?h("span",{class:"muted"},"  "+r.date):null),h("button",{class:"btn sm soft",onclick:function(){r.made=!r.made;r.date=r.made?today():"";commit()}},made?"↩︎ للتجربة":"✔︎ أعددتها"),rowBtns(function(){ask("عدّلي الاسم",r.t,function(v){r.t=v;commit()})},function(){rm(S.recipes,r)},r)),ta))});return b}
+return page("Cooking 🍰","cook",f,sec("وصفات أريد تجربتها",false),sec("وجبات أعددتها",true))}
+/* ---------- spiritual ---------- */
+function spirit(){var d=today(),v=VERSES[((S.verse%VERSES.length)+VERSES.length)%VERSES.length],done=S.spirit.filter(function(x){return obj(x.log)[d]}).length,p=pct(done,S.spirit.length);
+var vc=h("div",{class:"card lav"},h("div",{class:"verse"},"﴿ "+v[0]+" ﴾"),h("div",{class:"muted",style:"text-align:center"},"سورة "+v[1]+" · الآية "+v[2]),h("div",{style:"text-align:center;margin-top:8px"},h("button",{class:"btn sm soft",onclick:function(){S.verse=(S.verse||0)+1;commit()}},"آية أخرى")));
+var top=h("div",{class:"card mint"},h("div",{class:"row"},h("b",{style:"flex:1"},"متابعة اليوم"),h("span",{},p+"%")),bar(p));
+var ab=addBar("ذكر أو عبادة أو هدف روحي","إضافة",function(v){S.spirit.push({id:id(),t:v,log:{}});commit("تمت الإضافة")});
+var l=h("div",{});S.spirit.forEach(function(x){x.log=obj(x.log);l.appendChild(h("div",{class:"item"+(x.log[d]?" done":"")},h("input",{type:"checkbox",checked:!!x.log[d],onchange:function(){if(x.log[d])delete x.log[d];else x.log[d]=true;commit()}}),h("div",{class:"tx"},T(x)),rowBtns(function(){ask("عدّلي العنصر",x.t,function(n){x.t=n;commit()})},function(){rm(S.spirit,x)},x)))});
+return page("Spiritual Corner 🌙","spirit",vc,top,h("div",{class:"card"},ab),l)}
+/* ---------- affirmations ---------- */
+function aff(){var t=h("div",{class:"card pink"},h("div",{class:"chip"},"توكيد اليوم"),h("p",{style:"font-size:19px;font-weight:700;margin:8px 0 0"},todayAff()));
+var ab=addBar("اكتبي توكيداً خاصاً بك","إضافة",function(v){S.affs.push({id:id(),t:v});commit("تمت إضافة التوكيد")});
+var l=h("div",{});if(!S.affs.length)l.appendChild(h("div",{class:"muted"},"توكيداتك الخاصة ستظهر هنا 💌"));
+S.affs.forEach(function(a){l.appendChild(h("div",{class:"item"},h("div",{class:"tx"},T(a)),rowBtns(function(){ask("عدّلي التوكيد",a.t,function(v){a.t=v;commit()})},function(){rm(S.affs,a)},a)))});
+return page("Affirmations 💌","aff",t,h("div",{class:"card"},ab),l)}
+/* ---------- hobbies ---------- */
+function hob(){var ty=h("select",{style:"max-width:120px"},h("option",{value:"هواية"},"هواية"),h("option",{value:"مهارة"},"مهارة أتعلمها")),ab=addBar("هواية أو مهارة جديدة","إضافة",function(v){S.hobbies.push({id:id(),t:v,type:ty.value,p:0});commit("تمت الإضافة")},ty);
+var l=h("div",{});if(!S.hobbies.length)l.appendChild(h("div",{class:"muted"},"أضيفي هواياتك ومهاراتك 🎨"));
+S.hobbies.forEach(function(x){var p=Math.max(0,Math.min(100,Number(x.p)||0)),lab=h("span",{class:"muted"},p+"%"),r=h("input",{type:"range",min:"0",max:"100",step:"5",value:String(p),oninput:function(){lab.textContent=r.value+"%"},onchange:function(){x.p=Number(r.value);if(save())toast("تم حفظ التقدم")}});
+l.appendChild(h("div",{class:"item",style:"flex-direction:column;align-items:stretch"},h("div",{class:"row"},h("div",{class:"tx",style:"font-weight:700"},T(x)," ",h("span",{class:"chip"},str(x.type))),rowBtns(function(){ask("عدّلي الاسم",x.t,function(v){x.t=v;commit()})},function(){rm(S.hobbies,x)},x)),h("div",{class:"row"},r,lab)))});
+return page("Hobbies 🎨","hob",h("div",{class:"card"},ab),l)}
+/* ---------- stickers ---------- */
+var stT="home";
+function stick(){var sel=h("select",{onchange:function(){stT=sel.value;render()}},DECO_KEYS.map(function(k){return h("option",{value:k[0],selected:k[0]===stT?"selected":null},k[1])}));
+sel.value=stT;var cu=Array.isArray(S.deco[stT])?S.deco[stT]:[];
+var lib=h("div",{class:"stk"},STK.map(function(e){return h("button",{onclick:function(){var a=Array.isArray(S.deco[stT])?S.deco[stT]:[];if(a.length>=12){toast("الحد الأقصى 12 ملصقاً لكل مساحة");return}a.push(e);S.deco[stT]=a;commit("تمت إضافة الملصق")}},e)}));
+var now=h("div",{class:"stk"},cu.map(function(e,i){return h("button",{"aria-label":"إزالة الملصق",onclick:function(){cu.splice(i,1);S.deco[stT]=cu;commit("تمت الإزالة")}},e)}));
+return page("Stickers & Icons 🎀","stick",h("div",{class:"card col"},h("b",{},"اختاري المساحة التي تريدين تزيينها"),sel),h("div",{class:"card"},h("b",{},"المكتبة"),h("div",{class:"muted",style:"margin-bottom:8px"},"اضغطي على ملصق لإضافته لشريط الزينة. ولتزيين مهمة أو هدف بعينه اضغطي 🎀 بجانبه"),lib),h("div",{class:"card"},h("b",{},"ملصقات هذه المساحة"),h("div",{class:"muted",style:"margin-bottom:8px"},"اضغطي على ملصق لإزالته"),cu.length?now:h("div",{class:"muted"},"لا توجد ملصقات بعد")))}
+var VIEWS={home:home,vision:vision,todo:todo,routine:routine,study:study,cook:cook,spirit:spirit,aff:aff,hob:hob,stick:stick};
+render();
+})();
 </script>
 </body>
 </html>
